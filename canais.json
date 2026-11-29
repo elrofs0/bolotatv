@@ -820,6 +820,11 @@
     "url": "https://cdn.live.br1.jmvstream.com/webtv/tvcajui/playlist/playlist.m3u8"
   },
   {
+    "nome": "TV Caravelas (1080p)",
+    "categoria": "TV ABERTA",
+    "url": "https://video09.logicahost.com.br/tvcaravelas/tvcaravelas/playlist.m3u8"
+  },
+  {
     "nome": "TV Carioca (720p)",
     "categoria": "TV ABERTA",
     "url": "https://cdn-tiva-video03-logicahost-com-br.smartbit.co/cariocainternacional1/cariocainternacional1/playlist.m3u8"
