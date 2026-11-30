@@ -3,204 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV ao vivo · Rádio Santa Maria</title>
+<title>TV ao vivo · Web Rádio Santa Maria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 <style>
-  :root{
-    --bg:#0b0f17; --painel:#121826; --borda:#1f2a3d; --texto:#e6edf7;
-    --suave:#8a97ad; --destaque:#00d1ff; --destaque2:#7c5cff; --erro:#ff5c7a;
-  }
+  :root{ --neon:#00f3ff; --neon2:#ff2fd6; --fundo:#07090e; --texto:#d7e3f4; --suave:#73879c; --verde:#00ff9c; --erro:#ff3b6b; }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--bg);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;height:100%}
-  .app{display:grid;grid-template-columns:1fr 320px;gap:10px;padding:10px;height:100%;min-height:420px}
-  .tela{display:flex;flex-direction:column;gap:8px;min-width:0}
-  .video-box{position:relative;background:#000;border:1px solid var(--borda);border-radius:12px;overflow:hidden;aspect-ratio:16/9;width:100%}
+  html,body{height:100%;overflow:hidden;background:transparent;color:var(--texto);font-family:"Open Sans",sans-serif;font-size:13px}
+  *{scrollbar-width:none} *::-webkit-scrollbar{display:none}
+
+  .painel{height:100%;display:flex;flex-direction:column;gap:10px;padding:14px;border:1.6px solid var(--neon);border-radius:12px;
+    background:linear-gradient(135deg,#090b11 0%,#05070f 100%);box-shadow:0 0 20px rgba(0,243,255,.2)}
+  .topo{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:Orbitron,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--neon);text-transform:uppercase}
+  .topo .status{color:var(--verde);display:flex;align-items:center;gap:6px}
+  .topo .status i{width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 8px var(--verde);animation:pisca 1.4s infinite}
+  @keyframes pisca{50%{opacity:.3}}
+
+  .tela{position:relative;width:100%;aspect-ratio:16/9;flex:none;background:#000;border:1px solid rgba(0,243,255,.35);border-radius:8px;overflow:hidden}
   video{width:100%;height:100%;display:block;background:#000}
-  .aviso{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--suave);font-size:15px;pointer-events:none}
-  .aviso.erro{color:var(--erro)}
-  .barra{display:flex;align-items:center;gap:10px;background:var(--painel);border:1px solid var(--borda);border-radius:10px;padding:8px 12px}
-  .ao-vivo{background:var(--erro);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.5px;animation:pisca 1.6s infinite}
-  @keyframes pisca{50%{opacity:.55}}
-  .nome-atual{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-  .btn{background:transparent;border:1px solid var(--borda);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
-  .btn:hover{border-color:var(--destaque);color:var(--destaque)}
-  .lateral{display:flex;flex-direction:column;gap:8px;background:var(--painel);border:1px solid var(--borda);border-radius:12px;padding:10px;min-height:0}
-  .topo{display:flex;justify-content:space-between;align-items:baseline}
-  .topo h2{font-size:15px;background:linear-gradient(90deg,var(--destaque),var(--destaque2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .topo small{color:var(--suave);font-size:12px}
-  input[type=search]{width:100%;background:var(--bg);border:1px solid var(--borda);color:var(--texto);border-radius:8px;padding:8px 10px;font-size:14px;outline:none}
-  input[type=search]:focus{border-color:var(--destaque)}
-  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-  .chip{flex:none;background:var(--bg);border:1px solid var(--borda);color:var(--suave);border-radius:20px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
-  .chip.ativo{background:var(--destaque);border-color:var(--destaque);color:#001018;font-weight:600}
-  .lista{list-style:none;overflow-y:auto;flex:1;min-height:0;scrollbar-width:thin}
-  .lista li{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;cursor:pointer;font-size:14px}
-  .lista li:hover{background:#18213a}
-  .lista li.tocando{background:linear-gradient(90deg,rgba(0,209,255,.18),transparent);color:var(--destaque)}
-  .lista li.falhou{opacity:.4}
-  .ponto{width:8px;height:8px;border-radius:50%;flex:none}
-  .lista .cat{margin-left:auto;font-size:10px;color:var(--suave);text-transform:uppercase}
-  @media (max-width:760px){
-    .app{grid-template-columns:1fr;height:auto}
-    .lateral{max-height:420px}
+  .aviso{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
+    font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:1px;color:var(--neon);pointer-events:none;text-shadow:0 0 8px rgba(0,243,255,.6)}
+  .aviso.erro{color:var(--erro);text-shadow:none}
+  .selo{position:absolute;top:10px;left:10px;font-family:Orbitron,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;
+    background:rgba(255,59,107,.9);color:#fff;padding:3px 8px;border-radius:4px;pointer-events:none}
+
+  .controles{display:flex;gap:8px;align-items:center;flex:none}
+  .btn{flex:none;width:34px;height:32px;border:1px solid rgba(0,243,255,.5);background:rgba(0,243,255,.06);color:var(--neon);
+    border-radius:6px;cursor:pointer;font-size:12px;transition:.15s}
+  .btn:hover{background:var(--neon);color:#001014;box-shadow:0 0 12px var(--neon)}
+  .btn:disabled{opacity:.3;cursor:default;background:transparent;color:var(--neon);box-shadow:none}
+  .nome{flex:1;min-width:0;font-family:Orbitron,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+  .campo{height:32px;background:#0b0f18;border:1px solid rgba(0,243,255,.35);color:var(--texto);border-radius:6px;padding:0 10px;font-size:12px;outline:none;font-family:inherit}
+  .campo:focus{border-color:var(--neon);box-shadow:0 0 8px rgba(0,243,255,.4)}
+  #busca{width:150px} #categoria{width:130px;cursor:pointer}
+
+  .grade{flex:1;min-height:0;display:grid;gap:6px;align-content:start}
+  .canal{display:flex;align-items:center;gap:7px;height:30px;padding:0 9px;border:1px solid rgba(0,243,255,.18);border-radius:6px;
+    background:rgba(255,255,255,.02);color:var(--texto);cursor:pointer;font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit}
+  .canal span{overflow:hidden;text-overflow:ellipsis}
+  .canal i{flex:none;width:6px;height:6px;border-radius:50%}
+  .canal:hover{border-color:var(--neon);color:#fff}
+  .canal.ativo{border-color:var(--neon);background:rgba(0,243,255,.12);color:var(--neon);box-shadow:inset 0 0 10px rgba(0,243,255,.15)}
+  .canal.falhou{opacity:.35}
+  .vazio{color:var(--suave);font-size:12px;padding:6px}
+
+  .rodape{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:1px;color:var(--suave)}
+  .paginas{display:flex;align-items:center;gap:8px}
+  .paginas .btn{width:28px;height:24px;font-size:10px}
+
+  @media (max-width:520px){
+    .painel{padding:10px;gap:8px}
+    .controles{flex-wrap:wrap}
+    .nome{flex-basis:calc(100% - 84px);order:0}
+    #busca,#categoria{flex:1;width:auto;order:1}
+    .topo .marca{display:none}
   }
 </style>
 </head>
 <body>
-<div class="app">
-  <section class="tela">
-    <div class="video-box">
-      <video id="video" controls playsinline autoplay muted></video>
-      <div id="aviso" class="aviso">Carregando canais…</div>
-    </div>
-    <div class="barra">
-      <span class="ao-vivo">AO VIVO</span>
-      <span id="nomeAtual" class="nome-atual">—</span>
-      <button class="btn" id="anterior" title="Canal anterior">◀</button>
-      <button class="btn" id="proximo" title="Próximo canal">▶</button>
-    </div>
-  </section>
+<div class="painel">
+  <div class="topo">
+    <span>📺 AO VIVO // TV <span class="marca">WEB RÁDIO SANTA MARIA</span></span>
+    <span class="status"><i></i><span id="contador">ONLINE</span></span>
+  </div>
 
-  <aside class="lateral">
-    <div class="topo"><h2>📺 TV ao vivo</h2><small id="contador"></small></div>
-    <input type="search" id="busca" placeholder="Buscar canal…" autocomplete="off">
-    <div class="chips" id="chips"></div>
-    <ul class="lista" id="lista"></ul>
-  </aside>
+  <div class="tela">
+    <video id="video" controls playsinline autoplay muted></video>
+    <span class="selo">AO VIVO</span>
+    <div id="aviso" class="aviso">CARREGANDO CANAIS…</div>
+  </div>
+
+  <div class="controles">
+    <button class="btn" id="anterior" title="Canal anterior">◀</button>
+    <div class="nome" id="nomeAtual">—</div>
+    <button class="btn" id="proximo" title="Próximo canal">▶</button>
+    <input class="campo" type="search" id="busca" placeholder="Buscar canal…" autocomplete="off">
+    <select class="campo" id="categoria"></select>
+  </div>
+
+  <div class="grade" id="grade"></div>
+
+  <div class="rodape">
+    <span id="info"></span>
+    <div class="paginas">
+      <button class="btn" id="pagAnt" title="Página anterior">◀</button>
+      <span id="pagina">1/1</span>
+      <button class="btn" id="pagProx" title="Próxima página">▶</button>
+    </div>
+  </div>
 </div>
 
 <script>
 // Para esconder algum canal, coloque o nome aqui entre as barras, separado por | (ex: /\b(globo|sbt)\b/i).
 const BLOQUEADOS = /^$/;
 
-const NOMES_CAT = {
-  "TV ABERTA":"TV aberta", "GOV_EDUCACAO":"Educação", "NOTICIAS":"Notícias",
-  "RELIGIAO":"Religião", "INFANTIL":"Infantil", "DOCUMENTARIOS":"Documentários",
-  "SERIES":"Séries", "FILMES":"Filmes", "ESPORTES":"Esportes"
-};
-const CORES_CAT = {
-  "TV ABERTA":"#00d1ff","GOV_EDUCACAO":"#2ee59d","NOTICIAS":"#ff9f43","RELIGIAO":"#c08bff",
-  "INFANTIL":"#ffd93d","DOCUMENTARIOS":"#5be37d","SERIES":"#ff6fb1","FILMES":"#ff5c7a","ESPORTES":"#4dabff"
-};
+const NOMES_CAT = { "TV ABERTA":"TV aberta","GOV_EDUCACAO":"Educação","NOTICIAS":"Notícias","RELIGIAO":"Religião",
+  "INFANTIL":"Infantil","DOCUMENTARIOS":"Documentários","SERIES":"Séries","FILMES":"Filmes","ESPORTES":"Esportes" };
+const CORES_CAT = { "TV ABERTA":"#00f3ff","GOV_EDUCACAO":"#00ff9c","NOTICIAS":"#ffb020","RELIGIAO":"#b98cff",
+  "INFANTIL":"#ffe14d","DOCUMENTARIOS":"#5be37d","SERIES":"#ff2fd6","FILMES":"#ff3b6b","ESPORTES":"#4dabff" };
 
-const video = document.getElementById('video');
-const aviso = document.getElementById('aviso');
-const lista = document.getElementById('lista');
-const busca = document.getElementById('busca');
-const chips = document.getElementById('chips');
-let canais = [], visiveis = [], atual = -1, categoria = 'TODOS', hls = null, timerFalha = null;
+const $ = id => document.getElementById(id);
+const video=$('video'), aviso=$('aviso'), grade=$('grade'), busca=$('busca'), selCat=$('categoria');
+let canais=[], visiveis=[], tocando=null, pagina=0, porPagina=12, hls=null, timerFalha=null;
 
+const semAcento = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const limparNome = n => n.replace(/\s*\[[^\]]*\]/g,'').replace(/\s*\(\d+[pi]\)/g,'').trim();
-const resolucao = n => { const m = n.match(/\((\d+)[pi]\)/); return m ? +m[1] : 0; };
-const vinteQuatroH = n => !/not 24\/7/i.test(n);
-
+const resolucao = n => { const m=n.match(/\((\d+)[pi]\)/); return m?+m[1]:0; };
 function guardar(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function ler(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 
 async function carregar(){
   try{
-    const res = await fetch('canais.json?v=' + Date.now());
-    const dados = await res.json();
-    // Remove bloqueados e repetidos (fica a versão 24h de maior resolução de cada canal)
+    const dados = await (await fetch('canais.json?v='+Date.now())).json();
     const porNome = new Map();
     for (const c of dados){
       if (!c.url || !c.url.startsWith('https://')) continue;
       const nome = limparNome(c.nome);
       if (BLOQUEADOS.test(nome)) continue;
-      const chave = nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-      const novo = {nome, categoria:c.categoria, urls:[c.url], nota: resolucao(c.nome) + (vinteQuatroH(c.nome)?10000:0)};
+      const chave = semAcento(nome);
+      const novo = {nome, categoria:c.categoria, urls:[c.url], nota:resolucao(c.nome)+(/not 24\/7/i.test(c.nome)?0:10000)};
       const velho = porNome.get(chave);
       if (!velho) porNome.set(chave, novo);
       else if (novo.nota > velho.nota){ novo.urls.push(...velho.urls); porNome.set(chave, novo); }
-      else velho.urls.push(c.url); // links reserva
+      else velho.urls.push(c.url);
     }
     canais = [...porNome.values()].sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
-    montarChips(); filtrar();
+    $('contador').textContent = canais.length + ' CANAIS';
+    const cats = [...new Set(canais.map(c=>c.categoria))].sort((a,b)=>(NOMES_CAT[a]||a).localeCompare(NOMES_CAT[b]||b,'pt'));
+    selCat.innerHTML = '<option value="">Todas</option>' + cats.map(c=>`<option value="${c}">${NOMES_CAT[c]||c}</option>`).join('');
+    filtrar();
     const salvo = ler('radio_canal');
-    const i = salvo ? visiveis.findIndex(c=>c.nome===salvo) : -1;
-    const inicial = i >= 0 ? i : Math.max(0, visiveis.findIndex(c=>/tve rs/i.test(c.nome)));
-    tocar(inicial);
-  }catch(e){
-    aviso.textContent = 'Não foi possível carregar a lista de canais.'; aviso.className='aviso erro';
-  }
+    tocar(canais.find(c=>c.nome===salvo) || canais.find(c=>/tve rs/i.test(c.nome)) || canais[0]);
+    const k = visiveis.indexOf(tocando); if (k >= 0){ pagina = Math.floor(k / porPagina); desenhar(); }
+  }catch(e){ aviso.textContent='NÃO FOI POSSÍVEL CARREGAR OS CANAIS'; aviso.className='aviso erro'; }
 }
 
-function montarChips(){
-  const cats = ['TODOS', ...new Set(canais.map(c=>c.categoria))];
-  chips.innerHTML = '';
-  cats.forEach(cat=>{
-    const b = document.createElement('button');
-    b.className = 'chip' + (cat===categoria?' ativo':'');
-    const qtd = cat==='TODOS' ? canais.length : canais.filter(c=>c.categoria===cat).length;
-    b.textContent = (cat==='TODOS'?'Todos':(NOMES_CAT[cat]||cat)) + ' ' + qtd;
-    b.onclick = ()=>{ categoria = cat; montarChips(); filtrar(); };
-    chips.appendChild(b);
-  });
+function calcularGrade(){
+  const largura = grade.clientWidth, altura = grade.clientHeight;
+  const colunas = Math.max(2, Math.floor((largura + 6) / 150));
+  const linhas = Math.max(1, Math.floor((altura + 6) / 36));
+  grade.style.gridTemplateColumns = `repeat(${colunas}, minmax(0,1fr))`;
+  porPagina = colunas * linhas;
 }
 
 function filtrar(){
-  const termo = busca.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-  const tocandoNome = visiveis[atual]?.nome;
-  visiveis = canais.filter(c =>
-    (categoria==='TODOS' || c.categoria===categoria) &&
-    (!termo || c.nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(termo)));
-  atual = visiveis.findIndex(c=>c.nome===tocandoNome);
-  document.getElementById('contador').textContent = canais.length + ' canais';
-  desenharLista();
+  const termo = semAcento(busca.value.trim()), cat = selCat.value;
+  visiveis = canais.filter(c => (!cat || c.categoria===cat) && (!termo || semAcento(c.nome).includes(termo)));
+  const i = visiveis.indexOf(tocando);
+  pagina = i >= 0 ? Math.floor(i / porPagina) : 0;
+  desenhar();
 }
 
-function desenharLista(){
-  lista.innerHTML = '';
-  visiveis.forEach((c,i)=>{
-    const li = document.createElement('li');
-    if (i===atual) li.classList.add('tocando');
-    if (c.falhou) li.classList.add('falhou');
-    li.innerHTML = `<span class="ponto" style="background:${CORES_CAT[c.categoria]||'#888'}"></span>
-      <span></span><span class="cat">${NOMES_CAT[c.categoria]||''}</span>`;
-    li.children[1].textContent = c.nome;
-    li.onclick = ()=>tocar(i);
-    lista.appendChild(li);
-  });
-  if (!visiveis.length) lista.innerHTML = '<li style="color:var(--suave);cursor:default">Nenhum canal encontrado</li>';
+function desenhar(){
+  calcularGrade();
+  const total = Math.max(1, Math.ceil(visiveis.length / porPagina));
+  pagina = Math.min(pagina, total - 1);
+  grade.innerHTML = '';
+  if (!visiveis.length) grade.innerHTML = '<div class="vazio">Nenhum canal encontrado.</div>';
+  for (const c of visiveis.slice(pagina*porPagina, (pagina+1)*porPagina)){
+    const b = document.createElement('button');
+    b.className = 'canal' + (c===tocando?' ativo':'') + (c.falhou?' falhou':'');
+    b.title = c.nome + ' · ' + (NOMES_CAT[c.categoria]||'');
+    b.innerHTML = `<i style="background:${CORES_CAT[c.categoria]||'#888'}"></i><span></span>`;
+    b.lastChild.textContent = c.nome;
+    b.onclick = () => tocar(c);
+    grade.appendChild(b);
+  }
+  $('pagina').textContent = (pagina+1) + '/' + total;
+  $('pagAnt').disabled = pagina === 0;
+  $('pagProx').disabled = pagina >= total - 1;
+  $('info').textContent = visiveis.length + (visiveis.length===1?' canal':' canais');
 }
 
-function tocar(i, tentativa=0){
-  if (!visiveis.length) return;
-  atual = (i + visiveis.length) % visiveis.length;
-  const c = visiveis[atual];
-  const url = c.urls[tentativa];
-  document.getElementById('nomeAtual').textContent = c.nome;
-  aviso.textContent = 'Sintonizando ' + c.nome + '…'; aviso.className = 'aviso';
+function tocar(c, tentativa=0){
+  if (!c) return;
+  tocando = c;
+  $('nomeAtual').textContent = c.nome;
+  aviso.textContent = 'SINTONIZANDO ' + c.nome.toUpperCase() + '…'; aviso.className='aviso';
   guardar('radio_canal', c.nome);
-  desenharLista();
-  lista.children[atual]?.scrollIntoView({block:'nearest'});
-
+  desenhar();
   clearTimeout(timerFalha);
-  if (hls){ hls.destroy(); hls = null; }
-
-  const falhar = ()=>{
-    if (tentativa + 1 < c.urls.length) return tocar(atual, tentativa + 1); // tenta link reserva
-    c.falhou = true; desenharLista();
-    aviso.textContent = c.nome + ' está fora do ar agora. Escolha outro canal.'; aviso.className = 'aviso erro';
+  if (hls){ hls.destroy(); hls=null; }
+  const url = c.urls[tentativa];
+  const falhar = () => {
+    if (tentativa + 1 < c.urls.length) return tocar(c, tentativa + 1);
+    c.falhou = true; desenhar();
+    aviso.textContent = c.nome.toUpperCase() + ' FORA DO AR AGORA · ESCOLHA OUTRO CANAL'; aviso.className='aviso erro';
   };
   timerFalha = setTimeout(()=>{ if (video.readyState < 2) falhar(); }, 15000);
-
   if (window.Hls && Hls.isSupported()){
     hls = new Hls({maxBufferLength:20});
-    hls.loadSource(url);
-    hls.attachMedia(video);
+    hls.loadSource(url); hls.attachMedia(video);
     hls.on(Hls.Events.MANIFEST_PARSED, ()=>video.play().catch(()=>{}));
-    hls.on(Hls.Events.ERROR, (_, d)=>{ if (d.fatal){ clearTimeout(timerFalha); falhar(); } });
+    hls.on(Hls.Events.ERROR, (_,d)=>{ if (d.fatal){ clearTimeout(timerFalha); falhar(); } });
   } else if (video.canPlayType('application/vnd.apple.mpegurl')){
     video.src = url; video.play().catch(()=>{});
     video.onerror = ()=>{ clearTimeout(timerFalha); falhar(); };
   }
 }
 
-video.addEventListener('playing', ()=>{ clearTimeout(timerFalha); aviso.textContent=''; const c=visiveis[atual]; if(c){ c.falhou=false; } });
-document.getElementById('proximo').onclick = ()=>tocar(atual + 1);
-document.getElementById('anterior').onclick = ()=>tocar(atual - 1);
+function vizinho(passo){
+  const lista = visiveis.length ? visiveis : canais;
+  const i = lista.indexOf(tocando);
+  tocar(lista[(i + passo + lista.length) % lista.length]);
+  const j = visiveis.indexOf(tocando); if (j >= 0){ pagina = Math.floor(j / porPagina); desenhar(); }
+}
+
+video.addEventListener('playing', ()=>{ clearTimeout(timerFalha); aviso.textContent=''; if (tocando) tocando.falhou=false; });
+$('proximo').onclick = () => vizinho(1);
+$('anterior').onclick = () => vizinho(-1);
+$('pagAnt').onclick = () => { pagina--; desenhar(); };
+$('pagProx').onclick = () => { pagina++; desenhar(); };
 busca.addEventListener('input', filtrar);
+selCat.addEventListener('change', filtrar);
+grade.addEventListener('wheel', e => { e.preventDefault(); const total=Math.ceil(visiveis.length/porPagina);
+  if (e.deltaY > 0 && pagina < total-1){ pagina++; desenhar(); } else if (e.deltaY < 0 && pagina > 0){ pagina--; desenhar(); } }, {passive:false});
+let toque=null; grade.addEventListener('touchstart', e=>{ toque=e.touches[0].clientX; }, {passive:true});
+grade.addEventListener('touchend', e=>{ if (toque===null) return; const dx=e.changedTouches[0].clientX-toque; toque=null;
+  if (Math.abs(dx) > 40){ const total=Math.ceil(visiveis.length/porPagina); pagina=Math.min(total-1, Math.max(0, pagina+(dx<0?1:-1))); desenhar(); } });
+let rt; window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(()=>{ calcularGrade(); const i=visiveis.indexOf(tocando); if (i>=0) pagina=Math.floor(i/porPagina); desenhar(); }, 120); });
 carregar();
 </script>
 </body>
