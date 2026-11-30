@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV ao vivo · Rádio Santa Maria</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+<style>
+  :root{
+    --bg:#0b0f17; --painel:#121826; --borda:#1f2a3d; --texto:#e6edf7;
+    --suave:#8a97ad; --destaque:#00d1ff; --destaque2:#7c5cff; --erro:#ff5c7a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;height:100%}
+  .app{display:grid;grid-template-columns:1fr 320px;gap:10px;padding:10px;height:100%;min-height:420px}
+  .tela{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .video-box{position:relative;background:#000;border:1px solid var(--borda);border-radius:12px;overflow:hidden;aspect-ratio:16/9;width:100%}
+  video{width:100%;height:100%;display:block;background:#000}
+  .aviso{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--suave);font-size:15px;pointer-events:none}
+  .aviso.erro{color:var(--erro)}
+  .barra{display:flex;align-items:center;gap:10px;background:var(--painel);border:1px solid var(--borda);border-radius:10px;padding:8px 12px}
+  .ao-vivo{background:var(--erro);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.5px;animation:pisca 1.6s infinite}
+  @keyframes pisca{50%{opacity:.55}}
+  .nome-atual{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+  .btn{background:transparent;border:1px solid var(--borda);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+  .btn:hover{border-color:var(--destaque);color:var(--destaque)}
+  .lateral{display:flex;flex-direction:column;gap:8px;background:var(--painel);border:1px solid var(--borda);border-radius:12px;padding:10px;min-height:0}
+  .topo{display:flex;justify-content:space-between;align-items:baseline}
+  .topo h2{font-size:15px;background:linear-gradient(90deg,var(--destaque),var(--destaque2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .topo small{color:var(--suave);font-size:12px}
+  input[type=search]{width:100%;background:var(--bg);border:1px solid var(--borda);color:var(--texto);border-radius:8px;padding:8px 10px;font-size:14px;outline:none}
+  input[type=search]:focus{border-color:var(--destaque)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .chip{flex:none;background:var(--bg);border:1px solid var(--borda);color:var(--suave);border-radius:20px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .chip.ativo{background:var(--destaque);border-color:var(--destaque);color:#001018;font-weight:600}
+  .lista{list-style:none;overflow-y:auto;flex:1;min-height:0;scrollbar-width:thin}
+  .lista li{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;cursor:pointer;font-size:14px}
+  .lista li:hover{background:#18213a}
+  .lista li.tocando{background:linear-gradient(90deg,rgba(0,209,255,.18),transparent);color:var(--destaque)}
+  .lista li.falhou{opacity:.4}
+  .ponto{width:8px;height:8px;border-radius:50%;flex:none}
+  .lista .cat{margin-left:auto;font-size:10px;color:var(--suave);text-transform:uppercase}
+  @media (max-width:760px){
+    .app{grid-template-columns:1fr;height:auto}
+    .lateral{max-height:420px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="tela">
+    <div class="video-box">
+      <video id="video" controls playsinline autoplay muted></video>
+      <div id="aviso" class="aviso">Carregando canais…</div>
+    </div>
+    <div class="barra">
+      <span class="ao-vivo">AO VIVO</span>
+      <span id="nomeAtual" class="nome-atual">—</span>
+      <button class="btn" id="anterior" title="Canal anterior">◀</button>
+      <button class="btn" id="proximo" title="Próximo canal">▶</button>
+    </div>
+  </section>
+
+  <aside class="lateral">
+    <div class="topo"><h2>📺 TV ao vivo</h2><small id="contador"></small></div>
+    <input type="search" id="busca" placeholder="Buscar canal…" autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <ul class="lista" id="lista"></ul>
+  </aside>
+</div>
+
+<script>
+// Para esconder algum canal, coloque o nome aqui entre as barras, separado por | (ex: /\b(globo|sbt)\b/i).
+const BLOQUEADOS = /^$/;
+
+const NOMES_CAT = {
+  "TV ABERTA":"TV aberta", "GOV_EDUCACAO":"Educação", "NOTICIAS":"Notícias",
+  "RELIGIAO":"Religião", "INFANTIL":"Infantil", "DOCUMENTARIOS":"Documentários",
+  "SERIES":"Séries", "FILMES":"Filmes", "ESPORTES":"Esportes"
+};
+const CORES_CAT = {
+  "TV ABERTA":"#00d1ff","GOV_EDUCACAO":"#2ee59d","NOTICIAS":"#ff9f43","RELIGIAO":"#c08bff",
+  "INFANTIL":"#ffd93d","DOCUMENTARIOS":"#5be37d","SERIES":"#ff6fb1","FILMES":"#ff5c7a","ESPORTES":"#4dabff"
+};
+
+const video = document.getElementById('video');
+const aviso = document.getElementById('aviso');
+const lista = document.getElementById('lista');
+const busca = document.getElementById('busca');
+const chips = document.getElementById('chips');
+let canais = [], visiveis = [], atual = -1, categoria = 'TODOS', hls = null, timerFalha = null;
+
+const limparNome = n => n.replace(/\s*\[[^\]]*\]/g,'').replace(/\s*\(\d+[pi]\)/g,'').trim();
+const resolucao = n => { const m = n.match(/\((\d+)[pi]\)/); return m ? +m[1] : 0; };
+const vinteQuatroH = n => !/not 24\/7/i.test(n);
+
+function guardar(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function ler(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+async function carregar(){
+  try{
+    const res = await fetch('canais.json?v=' + Date.now());
+    const dados = await res.json();
+    // Remove bloqueados e repetidos (fica a versão 24h de maior resolução de cada canal)
+    const porNome = new Map();
+    for (const c of dados){
+      if (!c.url || !c.url.startsWith('https://')) continue;
+      const nome = limparNome(c.nome);
+      if (BLOQUEADOS.test(nome)) continue;
+      const chave = nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+      const novo = {nome, categoria:c.categoria, urls:[c.url], nota: resolucao(c.nome) + (vinteQuatroH(c.nome)?10000:0)};
+      const velho = porNome.get(chave);
+      if (!velho) porNome.set(chave, novo);
+      else if (novo.nota > velho.nota){ novo.urls.push(...velho.urls); porNome.set(chave, novo); }
+      else velho.urls.push(c.url); // links reserva
+    }
+    canais = [...porNome.values()].sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
+    montarChips(); filtrar();
+    const salvo = ler('radio_canal');
+    const i = salvo ? visiveis.findIndex(c=>c.nome===salvo) : -1;
+    const inicial = i >= 0 ? i : Math.max(0, visiveis.findIndex(c=>/tve rs/i.test(c.nome)));
+    tocar(inicial);
+  }catch(e){
+    aviso.textContent = 'Não foi possível carregar a lista de canais.'; aviso.className='aviso erro';
+  }
+}
+
+function montarChips(){
+  const cats = ['TODOS', ...new Set(canais.map(c=>c.categoria))];
+  chips.innerHTML = '';
+  cats.forEach(cat=>{
+    const b = document.createElement('button');
+    b.className = 'chip' + (cat===categoria?' ativo':'');
+    const qtd = cat==='TODOS' ? canais.length : canais.filter(c=>c.categoria===cat).length;
+    b.textContent = (cat==='TODOS'?'Todos':(NOMES_CAT[cat]||cat)) + ' ' + qtd;
+    b.onclick = ()=>{ categoria = cat; montarChips(); filtrar(); };
+    chips.appendChild(b);
+  });
+}
+
+function filtrar(){
+  const termo = busca.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const tocandoNome = visiveis[atual]?.nome;
+  visiveis = canais.filter(c =>
+    (categoria==='TODOS' || c.categoria===categoria) &&
+    (!termo || c.nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(termo)));
+  atual = visiveis.findIndex(c=>c.nome===tocandoNome);
+  document.getElementById('contador').textContent = canais.length + ' canais';
+  desenharLista();
+}
+
+function desenharLista(){
+  lista.innerHTML = '';
+  visiveis.forEach((c,i)=>{
+    const li = document.createElement('li');
+    if (i===atual) li.classList.add('tocando');
+    if (c.falhou) li.classList.add('falhou');
+    li.innerHTML = `<span class="ponto" style="background:${CORES_CAT[c.categoria]||'#888'}"></span>
+      <span></span><span class="cat">${NOMES_CAT[c.categoria]||''}</span>`;
+    li.children[1].textContent = c.nome;
+    li.onclick = ()=>tocar(i);
+    lista.appendChild(li);
+  });
+  if (!visiveis.length) lista.innerHTML = '<li style="color:var(--suave);cursor:default">Nenhum canal encontrado</li>';
+}
+
+function tocar(i, tentativa=0){
+  if (!visiveis.length) return;
+  atual = (i + visiveis.length) % visiveis.length;
+  const c = visiveis[atual];
+  const url = c.urls[tentativa];
+  document.getElementById('nomeAtual').textContent = c.nome;
+  aviso.textContent = 'Sintonizando ' + c.nome + '…'; aviso.className = 'aviso';
+  guardar('radio_canal', c.nome);
+  desenharLista();
+  lista.children[atual]?.scrollIntoView({block:'nearest'});
+
+  clearTimeout(timerFalha);
+  if (hls){ hls.destroy(); hls = null; }
+
+  const falhar = ()=>{
+    if (tentativa + 1 < c.urls.length) return tocar(atual, tentativa + 1); // tenta link reserva
+    c.falhou = true; desenharLista();
+    aviso.textContent = c.nome + ' está fora do ar agora. Escolha outro canal.'; aviso.className = 'aviso erro';
+  };
+  timerFalha = setTimeout(()=>{ if (video.readyState < 2) falhar(); }, 15000);
+
+  if (window.Hls && Hls.isSupported()){
+    hls = new Hls({maxBufferLength:20});
+    hls.loadSource(url);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, ()=>video.play().catch(()=>{}));
+    hls.on(Hls.Events.ERROR, (_, d)=>{ if (d.fatal){ clearTimeout(timerFalha); falhar(); } });
+  } else if (video.canPlayType('application/vnd.apple.mpegurl')){
+    video.src = url; video.play().catch(()=>{});
+    video.onerror = ()=>{ clearTimeout(timerFalha); falhar(); };
+  }
+}
+
+video.addEventListener('playing', ()=>{ clearTimeout(timerFalha); aviso.textContent=''; const c=visiveis[atual]; if(c){ c.falhou=false; } });
+document.getElementById('proximo').onclick = ()=>tocar(atual + 1);
+document.getElementById('anterior').onclick = ()=>tocar(atual - 1);
+busca.addEventListener('input', filtrar);
+carregar();
+</script>
+</body>
+</html>
