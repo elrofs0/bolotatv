@@ -53,6 +53,15 @@
   .paginas{display:flex;align-items:center;gap:8px}
   .paginas .btn{width:28px;height:24px;font-size:10px}
 
+  .cinema-btn{font-family:Orbitron,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;height:24px;padding:0 10px;border:1px solid var(--neon);
+    background:rgba(0,243,255,.08);color:var(--neon);border-radius:5px;cursor:pointer;text-transform:uppercase;transition:.15s}
+  .cinema-btn:hover{background:var(--neon);color:#001014;box-shadow:0 0 12px var(--neon)}
+  .topo .dir{display:flex;align-items:center;gap:12px}
+  body.cinema .painel{border-radius:0;border:0}
+  body.cinema .tela{flex:1 1 auto;aspect-ratio:auto;min-height:0}
+  body.cinema video{object-fit:contain}
+  body.cinema .grade{flex:none;height:66px}
+
   @media (max-width:520px){
     .painel{padding:10px;gap:8px}
     .controles{flex-wrap:wrap}
@@ -66,7 +75,10 @@
 <div class="painel">
   <div class="topo">
     <span>📺 AO VIVO // TV <span class="marca">WEB RÁDIO SANTA MARIA</span></span>
-    <span class="status"><i></i><span id="contador">ONLINE</span></span>
+    <span class="dir">
+      <button class="cinema-btn" id="cinema" title="Abrir a TV em tela cheia">⛶ Modo cinema</button>
+      <span class="status"><i></i><span id="contador">ONLINE</span></span>
+    </span>
   </div>
 
   <div class="tela">
@@ -224,6 +236,24 @@ let toque=null; grade.addEventListener('touchstart', e=>{ toque=e.touches[0].cli
 grade.addEventListener('touchend', e=>{ if (toque===null) return; const dx=e.changedTouches[0].clientX-toque; toque=null;
   if (Math.abs(dx) > 40){ const total=Math.ceil(visiveis.length/porPagina); pagina=Math.min(total-1, Math.max(0, pagina+(dx<0?1:-1))); desenhar(); } });
 let rt; window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(()=>{ calcularGrade(); const i=visiveis.indexOf(tocando); if (i>=0) pagina=Math.floor(i/porPagina); desenhar(); }, 120); });
+const btnCinema = $('cinema');
+btnCinema.onclick = () => {
+  if (document.fullscreenElement || document.webkitFullscreenElement){
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  } else {
+    const el = document.documentElement;
+    const pedir = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (pedir) pedir.call(el); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  }
+};
+function aoMudarTela(){
+  const cheio = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  document.body.classList.toggle('cinema', cheio);
+  btnCinema.textContent = cheio ? '✕ Sair do cinema' : '⛶ Modo cinema';
+  setTimeout(()=>{ calcularGrade(); const i=visiveis.indexOf(tocando); if (i>=0) pagina=Math.floor(i/porPagina); desenhar(); }, 150);
+}
+document.addEventListener('fullscreenchange', aoMudarTela);
+document.addEventListener('webkitfullscreenchange', aoMudarTela);
 carregar();
 </script>
 </body>
