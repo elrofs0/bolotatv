@@ -205,11 +205,6 @@
     "url": "https://cdn-5.nxplay.com.br/REDE_VIDA/index.m3u8"
   },
   {
-    "nome": "TV Adorar (720p)",
-    "categoria": "RELIGIAO",
-    "url": "https://cdn-tiva-isaocorp-cloudecast-com.smartbit.co/tvadorar/index.m3u8"
-  },
-  {
     "nome": "TV Aparecida (1080p) [Not 24/7]",
     "categoria": "RELIGIAO",
     "url": "https://cdn.jmvstream.com/w/LVW-9716/LVW9716_HbtQtezcaw/playlist.m3u8"
@@ -220,11 +215,6 @@
     "url": "https://5f593df7851db.streamlock.net/evangelizar/tv/playlist.m3u8"
   },
   {
-    "nome": "TV Evangelizar (720p)",
-    "categoria": "RELIGIAO",
-    "url": "https://cdn-tiva-tvevangelizar-brasilstream-com-br.smartbit.co/hls/tvevangelizar/index.m3u8"
-  },
-  {
     "nome": "TV Gideoes (1080p) [Not 24/7]",
     "categoria": "RELIGIAO",
     "url": "https://streaming01.zas.media/gideoes/programacao/playlist.m3u8"
@@ -233,11 +223,6 @@
     "nome": "Comedy Central Brasil (480p)",
     "categoria": "SERIES",
     "url": "https://stmv2.srvif.com/gafeab/gafeab/playlist.m3u8"
-  },
-  {
-    "nome": "Series Classic (720p)",
-    "categoria": "SERIES",
-    "url": "https://cdn-tiva-video10-logicahost-com-br.smartbit.co/serieclassic/serieclassic/playlist.m3u8"
   },
   {
     "nome": "Sony Channel (720p)",
@@ -290,11 +275,6 @@
     "url": "https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8"
   },
   {
-    "nome": "Auge TV (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-video01-logicahost-com-br.smartbit.co/canalaugetv/canalaugetv/playlist.m3u8"
-  },
-  {
     "nome": "BR8 TV",
     "categoria": "TV ABERTA",
     "url": "https://cdn.live.br1.jmvstream.com/w/LVW-11668/ngrp:LVW11668_wiJpjbMrks_all/playlist.m3u8"
@@ -308,11 +288,6 @@
     "nome": "Bem Mais TV (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8"
-  },
-  {
-    "nome": "Bem Melhor (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-video01-logicahost-com-br.smartbit.co/bemmelhor/bemmelhor/playlist.m3u8"
   },
   {
     "nome": "Blitstv",
@@ -340,11 +315,6 @@
     "url": "https://59f2354c05961.streamlock.net:1443/ararutv/_definst_/ararutv/playlist.m3u8"
   },
   {
-    "nome": "Canal 25 Jundiai (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-stream01-msolutionbrasil-com-br.smartbit.co/hls/canal25/live.m3u8"
-  },
-  {
     "nome": "Canal 25 Jundiaí (404p) [Not 24/7]",
     "categoria": "TV ABERTA",
     "url": "https://stream01.msolutionbrasil.com.br/hls/canal25/live.m3u8"
@@ -363,11 +333,6 @@
     "nome": "Canal Ricos (480p)",
     "categoria": "TV ABERTA",
     "url": "https://5d82644094cc0.streamlock.net/ricostv/ricostv/playlist.m3u8"
-  },
-  {
-    "nome": "Canal START (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-srv5-zcast-com-br.smartbit.co/canalstart/canalstart/playlist.m3u8"
   },
   {
     "nome": "Canal UOL (1080p)",
@@ -437,7 +402,7 @@
   {
     "nome": "Demais TV (720p)",
     "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-stmv1-samcast-com-br.smartbit.co/demaistv6503/demaistv6503/playlist.m3u8"
+    "url": "https://stmv1.samcast.com.br/demaistv6503/demaistv6503/playlist.m3u8"
   },
   {
     "nome": "Despertar TV (720p)",
@@ -525,11 +490,6 @@
     "url": "https://a.cdni.live/rodrigo2364/rodrigo2364/playlist.m3u8"
   },
   {
-    "nome": "Lider TV (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-video08-logicahost-com-br.smartbit.co/lidertvssp/lidertvssp/playlist.m3u8"
-  },
-  {
     "nome": "Loading (720p)",
     "categoria": "TV ABERTA",
     "url": "https://stmv1.srvif.com/loadingtv/loadingtv/playlist.m3u8"
@@ -610,11 +570,6 @@
     "url": "https://redebrasil.nuvemplay.live/hls/stream.m3u8"
   },
   {
-    "nome": "Rede Brasil (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-video09-logicahost-com-br.smartbit.co/redebrasiloficial/redebrasiloficial/playlist.m3u8"
-  },
-  {
     "nome": "Rede Globo (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://cdn-sp2.satlabscloud.com.br/RBS_HD/index.m3u8?token=Mw3YKkujzIi9hYQJ6kAQjQvly2VdBNuGPjHOq"
@@ -630,11 +585,6 @@
     "url": "https://maystreaming.cloudecast.com/redemeio/index.m3u8"
   },
   {
-    "nome": "Rede Metropole (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-isaocorp-cloudecast-com.smartbit.co/metropole/index.m3u8"
-  },
-  {
     "nome": "Rede Minas (1080p) [Not 24/7]",
     "categoria": "TV ABERTA",
     "url": "https://v4-slbps-sambavideos.akamaized.net/live/3282,8114,ec4b5a296d97fa99bf990662f5b4f8e1;base64np;Mc8VDxqNjXKCAf8!/amlst:Mc_tFgfGiHOdQXPB/chunklist_.m3u8"
@@ -648,16 +598,6 @@
     "nome": "Rede NGT (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://isaocorp.cloudecast.com/ngt/index.m3u8"
-  },
-  {
-    "nome": "Rede NGT (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-maystreaming-cloudecast-com.smartbit.co/ngt/index.m3u8"
-  },
-  {
-    "nome": "Rede Premium TV (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-stmv2-samcast-com-br.smartbit.co/leonardo9878/leonardo9878/playlist.m3u8"
   },
   {
     "nome": "Rede SPTV (360p)",
@@ -825,11 +765,6 @@
     "url": "https://video09.logicahost.com.br/tvcaravelas/tvcaravelas/playlist.m3u8"
   },
   {
-    "nome": "TV Carioca (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-video03-logicahost-com-br.smartbit.co/cariocainternacional1/cariocainternacional1/playlist.m3u8"
-  },
-  {
     "nome": "TV Cidade Verde Cuiaba",
     "categoria": "TV ABERTA",
     "url": "https://televisaocidadeverde.brasilstream.com.br/hls/televisaocidadeverde/index.m3u8"
@@ -900,11 +835,6 @@
     "url": "https://tv.nuvemplay.live/hls/40gtv/stream.m3u8"
   },
   {
-    "nome": "TV Gazin (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-video09-logicahost-com-br.smartbit.co/tvgazin/tvgazin/playlist.m3u8"
-  },
-  {
     "nome": "TV Globo Sao Paulo (720p)",
     "categoria": "TV ABERTA",
     "url": "https://cdn-5.nxplay.com.br/GLOBO_SP_TK/index.m3u8"
@@ -965,19 +895,14 @@
     "url": "https://tv02.zas.media:1936/tvmarajoara/tvmarajoara/playlist.m3u8"
   },
   {
-    "nome": "TV Meio (720p)",
+    "nome": "TV Mega Brejo (1080i)",
     "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-maystreaming-cloudecast-com.smartbit.co/redemeio/index.m3u8"
+    "url": "https://video11.logicahost.com.br/megabrejo/megabrejo/playlist.m3u8"
   },
   {
     "nome": "TV Metropole (720p) [Not 24/7]",
     "categoria": "TV ABERTA",
     "url": "https://cdn-fundacao-2110.ciclano.io:1443/fundacao-2110/fundacao-2110/playlist.m3u8"
-  },
-  {
-    "nome": "TV Mon (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-tiva-video10-logicahost-com-br.smartbit.co/tvmon/tvmon/playlist.m3u8"
   },
   {
     "nome": "TV Padre Cicero (720p)",
