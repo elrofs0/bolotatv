@@ -20,6 +20,26 @@
     "url": "https://arkyvbre1g.zoeweb.tv/fiocruz/fiocruz.stream/playlist.m3u8"
   },
   {
+    "nome": "Discovery Theater (720p)",
+    "categoria": "DOCUMENTARIOS",
+    "url": "https://streaming.sattvgo.com.br/DISCOVERY_THEATER_HD/playlist.m3u8"
+  },
+  {
+    "nome": "Fish TV (720p)",
+    "categoria": "DOCUMENTARIOS",
+    "url": "https://streaming.sattvgo.com.br/FISH_TV_HD/playlist.m3u8"
+  },
+  {
+    "nome": "History (720p)",
+    "categoria": "DOCUMENTARIOS",
+    "url": "https://streaming.sattvgo.com.br/HISTORY_HD/playlist.m3u8"
+  },
+  {
+    "nome": "Investigation Discovery (720p)",
+    "categoria": "DOCUMENTARIOS",
+    "url": "https://streaming.sattvgo.com.br/ID_HD/playlist.m3u8"
+  },
+  {
     "nome": "Petlovers TV (720p)",
     "categoria": "DOCUMENTARIOS",
     "url": "https://video04.logicahost.com.br/petloverstv/petloverstv/playlist.m3u8"
@@ -35,9 +55,34 @@
     "url": "https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8"
   },
   {
+    "nome": "Band Sports (720p)",
+    "categoria": "ESPORTES",
+    "url": "https://streaming.sattvgo.com.br/BAND_SPORTS_HD/playlist.m3u8"
+  },
+  {
+    "nome": "ESPN 3 HD (720p)",
+    "categoria": "ESPORTES",
+    "url": "https://streaming.sattvgo.com.br/ESPN3_HD/playlist.m3u8"
+  },
+  {
+    "nome": "ESPN 4 HD (720p)",
+    "categoria": "ESPORTES",
+    "url": "https://streaming.sattvgo.com.br/ESPN4_HD/playlist.m3u8"
+  },
+  {
+    "nome": "ESPN HD (720p)",
+    "categoria": "ESPORTES",
+    "url": "https://streaming.sattvgo.com.br/ESPN_HD/playlist.m3u8"
+  },
+  {
     "nome": "N Sports (1080p)",
     "categoria": "ESPORTES",
     "url": "https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8"
+  },
+  {
+    "nome": "Cinemax (720p)",
+    "categoria": "FILMES",
+    "url": "https://streaming.sattvgo.com.br/CINEMAX/playlist.m3u8"
   },
   {
     "nome": "Gospel Movie TV (360p)",
@@ -100,6 +145,11 @@
     "url": "https://596639ebdd89b.streamlock.net/8114/8114/playlist.m3u8"
   },
   {
+    "nome": "TV Escola (720p)",
+    "categoria": "GOV_EDUCACAO",
+    "url": "https://streaming.sattvgo.com.br/TV_ESCOLA/playlist.m3u8"
+  },
+  {
     "nome": "TV UFOP (1080p)",
     "categoria": "GOV_EDUCACAO",
     "url": "https://app.tvufop.com.br/hls/tvufop.m3u8"
@@ -145,9 +195,24 @@
     "url": "https://stmv1.video.brstream.com.br/retrotv/retrotv/chunklist_w1069200121.m3u8"
   },
   {
+    "nome": "TV Ra Tim Bum (720p)",
+    "categoria": "INFANTIL",
+    "url": "https://streaming.sattvgo.com.br/RATIMBUM/playlist.m3u8"
+  },
+  {
+    "nome": "Urban Kids (720p)",
+    "categoria": "INFANTIL",
+    "url": "https://streaming.sattvgo.com.br/URBAN_KIDS/playlist.m3u8"
+  },
+  {
     "nome": "BandNews (1080p)",
     "categoria": "NOTICIAS",
     "url": "https://cdn-5.nxplay.com.br/BAND_NEWS/index.m3u8"
+  },
+  {
+    "nome": "BandNews (720p)",
+    "categoria": "NOTICIAS",
+    "url": "https://streaming.sattvgo.com.br/BAND_NEWS_HD/playlist.m3u8"
   },
   {
     "nome": "CNN Brasil (1080p)",
@@ -225,6 +290,11 @@
     "url": "https://streaming01.zas.media/gideoes/programacao/playlist.m3u8"
   },
   {
+    "nome": "AXN (720p)",
+    "categoria": "SERIES",
+    "url": "https://streaming.sattvgo.com.br/AXN_HD/playlist.m3u8"
+  },
+  {
     "nome": "Comedy Central Brasil (480p)",
     "categoria": "SERIES",
     "url": "https://stmv2.srvif.com/gafeab/gafeab/playlist.m3u8"
@@ -270,6 +340,11 @@
     "url": "https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8"
   },
   {
+    "nome": "Animal Planet HD (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/ANIMAL_PLANET_HD/playlist.m3u8"
+  },
+  {
     "nome": "Araruna TV (614p)",
     "categoria": "TV ABERTA",
     "url": "https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8"
@@ -288,6 +363,11 @@
     "nome": "Band (576p)",
     "categoria": "TV ABERTA",
     "url": "https://media.cdntvms.com.br/band_sat/index.m3u8"
+  },
+  {
+    "nome": "Band (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/BAND_HD/playlist.m3u8"
   },
   {
     "nome": "Bem Mais TV (1080p)",
@@ -395,6 +475,11 @@
     "url": "https://adylnet.streampool.net/10324/live/hls/Conecta/index.m3u8"
   },
   {
+    "nome": "Conexao TV (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://5ffab78b24f94.streamlock.net/conexaotv/conexaotv/playlist.m3u8"
+  },
+  {
     "nome": "Conexão TV (720p)",
     "categoria": "TV ABERTA",
     "url": "https://5a57bda70564a.streamlock.net/conexaotv/conexaotv.sdp/playlist.m3u8"
@@ -468,6 +553,41 @@
     "nome": "Ghost TV (712p) [Not 24/7]",
     "categoria": "TV ABERTA",
     "url": "https://stmv.video.expressolider.com.br/ghostv/ghostv/playlist.m3u8"
+  },
+  {
+    "nome": "HBO 2 (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/HBO2/playlist.m3u8"
+  },
+  {
+    "nome": "HBO Family (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/HBO_FAMILY/playlist.m3u8"
+  },
+  {
+    "nome": "HBO HD (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/HBO/playlist.m3u8"
+  },
+  {
+    "nome": "HBO Mundi (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/HBO_MUNDI_HD/playlist.m3u8"
+  },
+  {
+    "nome": "HBO Pop (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/HBO_POP_HD/playlist.m3u8"
+  },
+  {
+    "nome": "HBO Signature (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/HBO_SIGNATURE/playlist.m3u8"
+  },
+  {
+    "nome": "HBO+ (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/HBO_PLUS/playlist.m3u8"
   },
   {
     "nome": "IMPD TV Worldwide (1080p)",
@@ -575,6 +695,11 @@
     "url": "https://media.cdntvms.com.br/record_nacional_sat/index.m3u8"
   },
   {
+    "nome": "Record (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/RECORD/playlist.m3u8"
+  },
+  {
     "nome": "RecordTV",
     "categoria": "TV ABERTA",
     "url": "https://cdn.jmvstream.com/w/LVW-10842/LVW10842_513N26MDBL/chunklist.m3u8"
@@ -618,6 +743,11 @@
     "nome": "Rede SPTV (360p)",
     "categoria": "TV ABERTA",
     "url": "https://video01.logicahost.com.br/websptv/websptv/playlist.m3u8"
+  },
+  {
+    "nome": "Rede TV! (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/REDE_TV_HD/playlist.m3u8"
   },
   {
     "nome": "Rede TV! Mais (720p)",
@@ -1055,11 +1185,6 @@
     "url": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992529"
   },
   {
-    "nome": "Tooncast Brasil (480p)",
-    "categoria": "TV ABERTA",
-    "url": "https://stmv7.voxtvhd.com.br/fabio4925/fabio4925/playlist.m3u8"
-  },
-  {
     "nome": "UMA TV",
     "categoria": "TV ABERTA",
     "url": "https://umatv.nuvemplay.live/hls/stream.m3u8"
@@ -1068,6 +1193,11 @@
     "nome": "UNISUL TV (720p)",
     "categoria": "TV ABERTA",
     "url": "https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8?token="
+  },
+  {
+    "nome": "Urban Docs (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/URBAN_DOCS/playlist.m3u8"
   },
   {
     "nome": "VEJA+ TV (1080p)",
