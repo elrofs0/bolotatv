@@ -220,6 +220,11 @@
     "url": "https://d25usgadhphvwi.cloudfront.net/hls/main.m3u8"
   },
   {
+    "nome": "CNN Brasil (720p)",
+    "categoria": "NOTICIAS",
+    "url": "https://cdn-6.nxplay.com.br/CNN_BRASIL/index.m3u8"
+  },
+  {
     "nome": "Canal Metropolitano de Noticias",
     "categoria": "NOTICIAS",
     "url": "https://stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8"
@@ -278,6 +283,11 @@
     "nome": "TV Aparecida (1080p) [Not 24/7]",
     "categoria": "RELIGIAO",
     "url": "https://cdn.jmvstream.com/w/LVW-9716/LVW9716_HbtQtezcaw/playlist.m3u8"
+  },
+  {
+    "nome": "TV Cancao Nova (720p)",
+    "categoria": "RELIGIAO",
+    "url": "https://streaming.sattvgo.com.br/CANCAO_NOVA_HD/playlist.m3u8"
   },
   {
     "nome": "TV Evangelizar (480p)",
@@ -368,6 +378,11 @@
     "nome": "Band (720p)",
     "categoria": "TV ABERTA",
     "url": "https://streaming.sattvgo.com.br/BAND_HD/playlist.m3u8"
+  },
+  {
+    "nome": "Band RS (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/BAND_RS_HD/playlist.m3u8"
   },
   {
     "nome": "Bem Mais TV (1080p)",
@@ -533,6 +548,11 @@
     "nome": "Fala Litoral (480p)",
     "categoria": "TV ABERTA",
     "url": "https://5c483b9d1019c.streamlock.net/falalitoraltv/falalitoraltv/playlist.m3u8"
+  },
+  {
+    "nome": "FashionTV (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://streaming.sattvgo.com.br/FASHION_TV_HD/playlist.m3u8"
   },
   {
     "nome": "Fonte TV",
@@ -703,6 +723,11 @@
     "nome": "RecordTV",
     "categoria": "TV ABERTA",
     "url": "https://cdn.jmvstream.com/w/LVW-10842/LVW10842_513N26MDBL/chunklist.m3u8"
+  },
+  {
+    "nome": "RecordTV Sao Paulo (720p)",
+    "categoria": "TV ABERTA",
+    "url": "https://cdn-6.nxplay.com.br/RECORD_SP/index.m3u8"
   },
   {
     "nome": "Rede Brasil (1080p)",
@@ -1183,6 +1208,11 @@
     "nome": "TikTok Radio Brasil (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992529"
+  },
+  {
+    "nome": "Tooncast Brasil",
+    "categoria": "TV ABERTA",
+    "url": "https://srv2.zcast.com.br/guilherme3439/guilherme3439/playlist.m3u8"
   },
   {
     "nome": "UMA TV",
