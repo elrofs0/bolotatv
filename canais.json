@@ -722,7 +722,7 @@
   {
     "nome": "TV Brasil (720p)",
     "categoria": "TV ABERTA",
-    "url": "https://tvbrasil-stream.ebc.com.br/index.m3u8"
+    "url": "https://cdn-6.nxplay.com.br/TV_BRASIL/index.m3u8"
   },
   {
     "nome": "TV Brasil Oeste (720p)",
