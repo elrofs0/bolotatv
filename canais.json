@@ -30,11 +30,6 @@
     "url": "https://9ada494d.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfVXBseW5rLU5ld2NvX0hMUw/playlist.m3u8"
   },
   {
-    "nome": "Band Sports (1080p)",
-    "categoria": "ESPORTES",
-    "url": "https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8"
-  },
-  {
     "nome": "Gospel Movie TV (360p)",
     "categoria": "FILMES",
     "url": "https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8"
@@ -68,11 +63,6 @@
     "nome": "TV Cultura",
     "categoria": "GOV_EDUCACAO",
     "url": "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8"
-  },
-  {
-    "nome": "TV Cultura (480p)",
-    "categoria": "GOV_EDUCACAO",
-    "url": "https://cdn-5.nxplay.com.br/TV_CULTURA/index.m3u8"
   },
   {
     "nome": "TV Cultura (720p)",
@@ -123,11 +113,6 @@
     "nome": "Nickelodeon (480p)",
     "categoria": "INFANTIL",
     "url": "https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8"
-  },
-  {
-    "nome": "BandNews (1080p)",
-    "categoria": "NOTICIAS",
-    "url": "https://cdn-5.nxplay.com.br/BAND_NEWS/index.m3u8"
   },
   {
     "nome": "CNN Brasil (1080p)",
@@ -185,11 +170,6 @@
     "url": "https://radiosnet.site/hls/redeimpactogospeltv/redeimpactogospeltv.m3u8"
   },
   {
-    "nome": "Rede Vida (576p)",
-    "categoria": "RELIGIAO",
-    "url": "https://cdn-5.nxplay.com.br/REDE_VIDA/index.m3u8"
-  },
-  {
     "nome": "TV Aparecida (1080p) [Not 24/7]",
     "categoria": "RELIGIAO",
     "url": "https://cdn.jmvstream.com/w/LVW-9716/LVW9716_HbtQtezcaw/playlist.m3u8"
@@ -212,7 +192,7 @@
   {
     "nome": "Sony Channel (720p)",
     "categoria": "SERIES",
-    "url": "https://cdn-5.nxplay.com.br/SONY_CHANNEL/index.m3u8"
+    "url": "https://cdn-6.nxplay.com.br/SONY_CHANNEL/index.m3u8"
   },
   {
     "nome": "TV Series 1 As Panteras (480p)",
@@ -545,11 +525,6 @@
     "url": "https://acesso.ecast.site:3648/live/ritlive.m3u8"
   },
   {
-    "nome": "RIT TV (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-5.nxplay.com.br/RIT_TV/index.m3u8"
-  },
-  {
     "nome": "Record (576p)",
     "categoria": "TV ABERTA",
     "url": "https://media.cdntvms.com.br/record_nacional_sat/index.m3u8"
@@ -807,7 +782,7 @@
   {
     "nome": "TV Globo Sao Paulo (720p)",
     "categoria": "TV ABERTA",
-    "url": "https://cdn-5.nxplay.com.br/GLOBO_SP_TK/index.m3u8"
+    "url": "https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8"
   },
   {
     "nome": "TV Guarapari (720p)",
