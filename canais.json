@@ -1,20 +1,5 @@
 [
   {
-    "nome": "AgroCanal",
-    "categoria": "DOCUMENTARIOS",
-    "url": "https://aovivo.equipea.com.br:5443/aovivort/streams/pshRLrnv6isXq7RG4747567774043229.m3u8"
-  },
-  {
-    "nome": "Canal Saude",
-    "categoria": "DOCUMENTARIOS",
-    "url": "https://eitv7.cdn.broadpeak.io/account351-i1495/event/canalsaude/format720p.m3u8"
-  },
-  {
-    "nome": "Canal Saúde (720p) [Not 24/7]",
-    "categoria": "DOCUMENTARIOS",
-    "url": "https://arkyvbre1g.zoeweb.tv/fiocruz/fiocruz.stream/playlist.m3u8"
-  },
-  {
     "nome": "History (720p)",
     "categoria": "DOCUMENTARIOS",
     "url": "https://cdn-6.nxplay.com.br/HISTORY/index.m3u8"
@@ -55,11 +40,6 @@
     "url": "https://canalgov-stream.ebc.com.br/index.m3u8"
   },
   {
-    "nome": "Canal Libras (720p)",
-    "categoria": "GOV_EDUCACAO",
-    "url": "https://canallibras-stream.ebc.com.br/mux_video_ts/index-1.m3u8"
-  },
-  {
     "nome": "TV Cultura",
     "categoria": "GOV_EDUCACAO",
     "url": "https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8"
@@ -73,11 +53,6 @@
     "nome": "TV Câmara (1080p)",
     "categoria": "GOV_EDUCACAO",
     "url": "https://stream3.camara.gov.br/tv1/manifest.m3u8"
-  },
-  {
-    "nome": "TV Câmara Salvador (288p) [Not 24/7]",
-    "categoria": "GOV_EDUCACAO",
-    "url": "https://596639ebdd89b.streamlock.net/8114/8114/playlist.m3u8"
   },
   {
     "nome": "TV UFOP (1080p)",
@@ -113,11 +88,6 @@
     "nome": "Nickelodeon (480p)",
     "categoria": "INFANTIL",
     "url": "https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8"
-  },
-  {
-    "nome": "CNN Brasil (1080p)",
-    "categoria": "NOTICIAS",
-    "url": "https://d25usgadhphvwi.cloudfront.net/hls/main.m3u8"
   },
   {
     "nome": "CNN Brasil (720p)",
@@ -175,16 +145,6 @@
     "url": "https://cdn.jmvstream.com/w/LVW-9716/LVW9716_HbtQtezcaw/playlist.m3u8"
   },
   {
-    "nome": "TV Evangelizar (480p)",
-    "categoria": "RELIGIAO",
-    "url": "https://5f593df7851db.streamlock.net/evangelizar/tv/playlist.m3u8"
-  },
-  {
-    "nome": "TV Gideoes (1080p) [Not 24/7]",
-    "categoria": "RELIGIAO",
-    "url": "https://streaming01.zas.media/gideoes/programacao/playlist.m3u8"
-  },
-  {
     "nome": "Comedy Central Brasil (480p)",
     "categoria": "SERIES",
     "url": "https://stmv2.srvif.com/gafeab/gafeab/playlist.m3u8"
@@ -210,19 +170,9 @@
     "url": "https://cpbr.appflux.com.br:2000/hls/1001noites/1001noites.m3u8"
   },
   {
-    "nome": "1001 Noites (720p) [Not 24/7]",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn.jmvstream.com/w/LVW-8155/ngrp:LVW8155_41E1ciuCvO_all/playlist.m3u8"
-  },
-  {
     "nome": "Adesso TV (720p)",
     "categoria": "TV ABERTA",
     "url": "https://cdn.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8"
-  },
-  {
-    "nome": "Alpha Channel (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://5b01a3d32b65c.streamlock.net:1936/tvalpha/tvalpha/playlist.m3u8"
   },
   {
     "nome": "Amazon Sat (1080p)",
@@ -238,11 +188,6 @@
     "nome": "Aratu On (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8"
-  },
-  {
-    "nome": "Band (576p)",
-    "categoria": "TV ABERTA",
-    "url": "https://media.cdntvms.com.br/band_sat/index.m3u8"
   },
   {
     "nome": "Bem Mais TV (1080p)",
@@ -265,21 +210,6 @@
     "url": "https://br5093.streamingdevideo.com.br/abc/abc/playlist.m3u8"
   },
   {
-    "nome": "COM Brasil (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://dfr80qz435crc.cloudfront.net/EFGH/Amagi/NewCo/New_Brasil_BR/New_Brasil.m3u8"
-  },
-  {
-    "nome": "Cabo Frio TV (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://59f2354c05961.streamlock.net:1443/ararutv/_definst_/ararutv/playlist.m3u8"
-  },
-  {
-    "nome": "Canal 25 Jundiaí (404p) [Not 24/7]",
-    "categoria": "TV ABERTA",
-    "url": "https://stream01.msolutionbrasil.com.br/hls/canal25/live.m3u8"
-  },
-  {
     "nome": "Canal 38 (720p)",
     "categoria": "TV ABERTA",
     "url": "https://cdn.jmvstream.com/w/LVW-8503/LVW8503_d0V5oduFlK/playlist.m3u8"
@@ -290,19 +220,9 @@
     "url": "https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8"
   },
   {
-    "nome": "Canal Ricos (480p)",
-    "categoria": "TV ABERTA",
-    "url": "https://5d82644094cc0.streamlock.net/ricostv/ricostv/playlist.m3u8"
-  },
-  {
     "nome": "Canal UOL (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://video24.mais.uol.com.br/live/6146.m3u8"
-  },
-  {
-    "nome": "Canal do Criador (1080p)",
-    "categoria": "TV ABERTA",
-    "url": "https://607d2a1a47b1f.streamlock.net/crur/smil:canaldocriador.smil/playlist.m3u8"
   },
   {
     "nome": "Catve FM (720p) [Not 24/7]",
@@ -323,11 +243,6 @@
     "nome": "Chroma TV (480p)",
     "categoria": "TV ABERTA",
     "url": "https://5c483b9d1019c.streamlock.net/8054/8054/playlist.m3u8"
-  },
-  {
-    "nome": "Cinturao Verde",
-    "categoria": "TV ABERTA",
-    "url": "https://play.redecinturaoverde.com.br/playlist.m3u8"
   },
   {
     "nome": "Classique TV (360p)",
@@ -370,11 +285,6 @@
     "url": "https://br.conectmy.com.br/DespertarTV/index.m3u8"
   },
   {
-    "nome": "EUTV",
-    "categoria": "TV ABERTA",
-    "url": "https://video01.logicahost.com.br/ypetv/ypetv/playlist.m3u8"
-  },
-  {
     "nome": "EUTV (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://srt01.logicahost.com.br/kc_eutv/index.m3u8"
@@ -388,11 +298,6 @@
     "nome": "Elemental Channel",
     "categoria": "TV ABERTA",
     "url": "https://stmv1.samcast.com.br/ricardo2194/ricardo2194/playlist.m3u8"
-  },
-  {
-    "nome": "Elemental Channel (1080p)",
-    "categoria": "TV ABERTA",
-    "url": "https://5d82644094cc0.streamlock.net/8116/8116/playlist.m3u8"
   },
   {
     "nome": "ElyTV (360p)",
@@ -410,21 +315,6 @@
     "url": "https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8"
   },
   {
-    "nome": "Fora Tedio TV (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://stmv2.srvif.com/foratedio/foratedio/playlist.m3u8"
-  },
-  {
-    "nome": "Geekdot (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://stream.ichibantv.com:3764/hybrid/play.m3u8"
-  },
-  {
-    "nome": "Ghost TV (712p) [Not 24/7]",
-    "categoria": "TV ABERTA",
-    "url": "https://stmv.video.expressolider.com.br/ghostv/ghostv/playlist.m3u8"
-  },
-  {
     "nome": "IMPD TV Worldwide (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://igrejamundial.nuvemplay.live/hls/stream.m3u8"
@@ -433,11 +323,6 @@
     "nome": "ISTV (720p) [Not 24/7]",
     "categoria": "TV ABERTA",
     "url": "https://stmv1.srvstm.com/sistema7933/sistema7933/playlist.m3u8"
-  },
-  {
-    "nome": "KpopTV Play (576p)",
-    "categoria": "TV ABERTA",
-    "url": "https://giatv.bozztv.com/giatv/giatv-kpoptvplay/kpoptvplay/playlist.m3u8"
   },
   {
     "nome": "KpopTV Play (720p)",
@@ -460,16 +345,6 @@
     "url": "https://stmv1.srvif.com/loadingtv/loadingtv/playlist.m3u8"
   },
   {
-    "nome": "MBC Brasil TV",
-    "categoria": "TV ABERTA",
-    "url": "https://play.mbcbrasil.tv.br/playlist.m3u8"
-  },
-  {
-    "nome": "MKK Web TV (720p) [Not 24/7]",
-    "categoria": "TV ABERTA",
-    "url": "https://video01.logicahost.com.br/mkkwebtv/mkkwebtv/playlist.m3u8"
-  },
-  {
     "nome": "NERY TV (360p)",
     "categoria": "TV ABERTA",
     "url": "https://stmv8.samcast.com.br/neryfm/neryfm/playlist.m3u8"
@@ -478,11 +353,6 @@
     "nome": "NTV (720p)",
     "categoria": "TV ABERTA",
     "url": "https://cdn.livespanel.com/nossatv/nossatv/playlist.m3u8"
-  },
-  {
-    "nome": "Nuevo Tiempo (720p) [Not 24/7]",
-    "categoria": "TV ABERTA",
-    "url": "https://stream.live.novotempo.com/tv/smil:tvnuevotiempo.smil/playlist.m3u8"
   },
   {
     "nome": "O Dia TV (450p)",
@@ -510,11 +380,6 @@
     "url": "https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8"
   },
   {
-    "nome": "RCTV Brasil",
-    "categoria": "TV ABERTA",
-    "url": "https://stmv.webtvninjas.com.br/rctv/rctv/playlist.m3u8"
-  },
-  {
     "nome": "REDE SBC",
     "categoria": "TV ABERTA",
     "url": "https://video01.brascast.com/rede1250/rede1250/playlist.m3u8"
@@ -523,11 +388,6 @@
     "nome": "RIT TV (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://acesso.ecast.site:3648/live/ritlive.m3u8"
-  },
-  {
-    "nome": "Record (576p)",
-    "categoria": "TV ABERTA",
-    "url": "https://media.cdntvms.com.br/record_nacional_sat/index.m3u8"
   },
   {
     "nome": "RecordTV",
@@ -543,16 +403,6 @@
     "nome": "Rede Brasil (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://redebrasil.nuvemplay.live/hls/stream.m3u8"
-  },
-  {
-    "nome": "Rede Globo (1080p)",
-    "categoria": "TV ABERTA",
-    "url": "https://cdn-sp2.satlabscloud.com.br/RBS_HD/index.m3u8?token=Mw3YKkujzIi9hYQJ6kAQjQvly2VdBNuGPjHOq"
-  },
-  {
-    "nome": "Rede Globo (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://media2.cdntvms.com.br/tv_morena_dorados/index.m3u8"
   },
   {
     "nome": "Rede Meio Norte (720p)",
@@ -585,19 +435,9 @@
     "url": "https://cdn.live.br1.jmvstream.com/webtv/AVJ-15235/playlist/playlist.m3u8"
   },
   {
-    "nome": "Rede TV! SP (720p) [Not 24/7]",
-    "categoria": "TV ABERTA",
-    "url": "https://hls.brasilstream.com.br/live/redetv/redetv/playlist.m3u8"
-  },
-  {
     "nome": "RedeTV! Parana (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://tv01.zas.media:1936/redetvparana/redetvparana/playlist.m3u8"
-  },
-  {
-    "nome": "SBT Cuiaba (818p)",
-    "categoria": "TV ABERTA",
-    "url": "https://video09.logicahost.com.br/sbtcuiaba/sbtcuiaba/playlist.m3u8"
   },
   {
     "nome": "SBT Interior (720p)",
@@ -610,11 +450,6 @@
     "url": "https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u8"
   },
   {
-    "nome": "SBT Nacional (576p)",
-    "categoria": "TV ABERTA",
-    "url": "https://media.cdntvms.com.br/sbt_sat/index.m3u8"
-  },
-  {
     "nome": "SBT Nacional (720p)",
     "categoria": "TV ABERTA",
     "url": "https://6836041ea1117.streamlock.net/cverde/cverde/playlist.m3u8"
@@ -623,11 +458,6 @@
     "nome": "SBT Nova Mutum (818p)",
     "categoria": "TV ABERTA",
     "url": "https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8"
-  },
-  {
-    "nome": "SBT Rondonopolis (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://video09.logicahost.com.br/sbtroo/sbtroo/playlist.m3u8"
   },
   {
     "nome": "SESC TV (1080p)",
@@ -650,19 +480,9 @@
     "url": "https://cdn.live.br1.jmvstream.com/webtv/AVJ-12952/playlist/playlist.m3u8"
   },
   {
-    "nome": "Santa Cecilia TV (1080p)",
-    "categoria": "TV ABERTA",
-    "url": "https://5fb29de4928ea.streamlock.net/2063/2063/playlist.m3u8"
-  },
-  {
     "nome": "Slime (576p) [Not 24/7]",
     "categoria": "TV ABERTA",
     "url": "https://slime.x1co.com.br/hls/stream.m3u8"
-  },
-  {
-    "nome": "TV 3 Curitiba (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://stmv.webtvninjas.com.br/tv3/tv3/playlist.m3u8"
   },
   {
     "nome": "TV A Critica (1080p)",
@@ -690,21 +510,6 @@
     "url": "https://5b7f3c45ab7c2.streamlock.net/arapuan/ngrp:arapuan_all/playlist.m3u8"
   },
   {
-    "nome": "TV Assembleia Piaui",
-    "categoria": "TV ABERTA",
-    "url": "https://stmv1.srvstm.com/piaui8071/piaui8071/playlist.m3u8"
-  },
-  {
-    "nome": "TV Assembléia Ceará (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://jjn5dkk9bd.zoeweb.tv/z404-live/stream/playlist.m3u8"
-  },
-  {
-    "nome": "TV Birigui (640p)",
-    "categoria": "TV ABERTA",
-    "url": "https://59f2354c05961.streamlock.net:1443/tvdigitalbirigui/_definst_/tvdigitalbirigui/playlist.m3u8"
-  },
-  {
     "nome": "TV Brasil (720p)",
     "categoria": "TV ABERTA",
     "url": "https://cdn-6.nxplay.com.br/TV_BRASIL/index.m3u8"
@@ -713,11 +518,6 @@
     "nome": "TV Brasil Oeste (720p)",
     "categoria": "TV ABERTA",
     "url": "https://5ad482a77183d.streamlock.net/operacaotbomt.com/operacaotbomt.com/playlist.m3u8"
-  },
-  {
-    "nome": "TV Brusque (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://5ad482a77183d.streamlock.net/rodrigotvbrusque.com.br/5d880199c902eb4a1e8df00d/playlist.m3u8"
   },
   {
     "nome": "TV CAJUI WEB",
@@ -745,39 +545,9 @@
     "url": "https://stmv1.srvif.com/tvcurucasp/tvcurucasp/playlist.m3u8"
   },
   {
-    "nome": "TV Destak (320p)",
-    "categoria": "TV ABERTA",
-    "url": "https://59f2354c05961.streamlock.net:1443/pascoal/pascoal/playlist.m3u8"
-  },
-  {
-    "nome": "TV Destak (360p)",
-    "categoria": "TV ABERTA",
-    "url": "https://59f2354c05961.streamlock.net:1443/pascoal/_definst_/pascoal/playlist.m3u8"
-  },
-  {
     "nome": "TV Difusao (720p)",
     "categoria": "TV ABERTA",
     "url": "https://tvdsoultv.acessaradios.com.br/tvdsoultv/tvdsoultv.stream/playlist.m3u8"
-  },
-  {
-    "nome": "TV Diário Macapá (1080p) [Not 24/7]",
-    "categoria": "TV ABERTA",
-    "url": "https://5ad482a77183d.streamlock.net/marliomelohotmail.com/marliomelohotmail.com/playlist.m3u8"
-  },
-  {
-    "nome": "TV Empire Magazine (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://5d82644094cc0.streamlock.net/empiremagazinetv/empiremagazinetv/playlist.m3u8"
-  },
-  {
-    "nome": "TV Encontro das Aguas",
-    "categoria": "TV ABERTA",
-    "url": "https://stmv7.samcast.com.br/sistemaencontrodasaguas/sistemaencontrodasaguas/playlist.m3u8"
-  },
-  {
-    "nome": "TV Gazeta (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://tv.nuvemplay.live/hls/40gtv/stream.m3u8"
   },
   {
     "nome": "TV Globo Sao Paulo (720p)",
@@ -795,11 +565,6 @@
     "url": "https://video02.logicahost.com.br/tvguara23/tvguara23/playlist.m3u8"
   },
   {
-    "nome": "TV Interlagos (360p)",
-    "categoria": "TV ABERTA",
-    "url": "https://v8.ciclano.io:1443/tvinterlagos/_definst_/tvinterlagos/playlist.m3u8"
-  },
-  {
     "nome": "TV Life America (720p)",
     "categoria": "TV ABERTA",
     "url": "https://streaming.cloudecast.com/hls/tvlifeamerica/index.m3u8"
@@ -808,11 +573,6 @@
     "nome": "TV Maanaim (720p) [Not 24/7]",
     "categoria": "TV ABERTA",
     "url": "https://cpbr.appflux.com.br:2000/hls/maranatalive1/maranatalive1.m3u8"
-  },
-  {
-    "nome": "TV Mackenzie (480p)",
-    "categoria": "TV ABERTA",
-    "url": "https://player.internetaovivo.com:8443/live_tvmackenzieabr/tvmackenzieabr/playlist.m3u8"
   },
   {
     "nome": "TV Mais Maricá (1080p)",
@@ -853,11 +613,6 @@
     "nome": "TV Petropolis (720p)",
     "categoria": "TV ABERTA",
     "url": "https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8"
-  },
-  {
-    "nome": "TV Profissao",
-    "categoria": "TV ABERTA",
-    "url": "https://stmv.webtvninjas.com.br/tvprofissao/tvprofissao/playlist.m3u8"
   },
   {
     "nome": "TV Show Fortaleza (720p)",
@@ -925,11 +680,6 @@
     "url": "https://stream01.msolutionbrasil.com.br/hls/tvitape/live.m3u8"
   },
   {
-    "nome": "TikTok Radio Brasil (1080p)",
-    "categoria": "TV ABERTA",
-    "url": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992529"
-  },
-  {
     "nome": "Tooncast Brasil",
     "categoria": "TV ABERTA",
     "url": "https://srv2.zcast.com.br/guilherme3439/guilherme3439/playlist.m3u8"
@@ -948,11 +698,6 @@
     "nome": "VEJA+ TV (1080p)",
     "categoria": "TV ABERTA",
     "url": "https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8"
-  },
-  {
-    "nome": "VRT Channel (720p)",
-    "categoria": "TV ABERTA",
-    "url": "https://sistemavrt.vrtchannel.tv.br:3473/stream/play.m3u8"
   },
   {
     "nome": "ge Fast (1080p)",
